@@ -10,6 +10,7 @@ import {
   Code2,
   FileText,
   MessagesSquare,
+  Sparkles,
   Flag,
   Globe2,
   LayoutDashboard,
@@ -25,11 +26,12 @@ import {
 } from "lucide-react";
 import Seo from "../common/Seo";
 
-import { useState } from "react";
+import { useCallback, useState } from "react";
 
 import { useTheme } from "../../context/ThemeContext";
 import { useAuth } from "../../context/AuthContext";
 import NotificationBell from "./NotificationBell";
+import CampusAssistantDialog from "./CampusAssistantDialog";
 
 
 /*
@@ -160,6 +162,8 @@ export default function DashboardLayout() {
 
   const [mobileOpen, setMobileOpen] =
     useState(false);
+  const [assistantOpen, setAssistantOpen] = useState(false);
+  const closeAssistant = useCallback(() => setAssistantOpen(false), []);
 
   const navigate = useNavigate();
 
@@ -450,6 +454,18 @@ export default function DashboardLayout() {
 
           <div className="ml-auto flex items-center gap-2">
 
+            <button
+              type="button"
+              onClick={() => setAssistantOpen(true)}
+              aria-label="Open Campus Assistant"
+              aria-haspopup="dialog"
+              aria-expanded={assistantOpen}
+              title="Campus Assistant"
+              className="focus-ring relative z-10 flex size-9 items-center justify-center rounded-xl border border-[var(--cc-border)] bg-[var(--cc-surface)] text-[var(--cc-primary)] shadow-[var(--cc-shadow-sm)] transition hover:-translate-y-0.5 hover:border-[var(--cc-primary)] hover:bg-[var(--cc-primary-soft)]"
+            >
+              <Sparkles className="size-[17px]" />
+            </button>
+
             <NotificationBell />
 
             {/* ---------------------------------------------
@@ -493,6 +509,8 @@ export default function DashboardLayout() {
         </main>
 
       </section>
+
+      <CampusAssistantDialog open={assistantOpen} onClose={closeAssistant} />
 
     </div>
   );

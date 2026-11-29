@@ -28,6 +28,13 @@ const notificationApi = {
   getMyUsernameChangeRequests: () => request("/profile/username-requests/me"),
 };
 
+const assistantApi = {
+  askCampusAssistant: (question) => request("/assistant/chat", {
+    method: "POST",
+    body: JSON.stringify({ question }),
+  }),
+};
+
 export const api = {
   health: () =>
     request("/health"),
@@ -48,6 +55,7 @@ export const api = {
   ...websiteSettingsAdminApi,
   ...feedApi,
   ...notificationApi,
+  ...assistantApi,
 
   ...eventCreateApi,
   ...eventEditApi,

@@ -133,6 +133,12 @@ Blog content supports Markdown headings, bullet lists and links. In the admin ed
 ## for section headings, ### for subheadings and [source text](https://example.com) for links.
 Login, registration and dashboard pages are marked noindex.
 
+## Campus Assistant
+
+The authenticated Campus Assistant retrieves from published events, clubs, FAQs, and blog
+summaries. It does not query user profiles, credentials, registrations, feed posts, or admin
+collections, and declines personal-data and general-purpose questions.
+
 ## 6. Docker
 
 From the project root:

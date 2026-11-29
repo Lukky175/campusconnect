@@ -98,6 +98,11 @@ function CampusVideoHero({ communityHref }) {
     const video = videoRef.current;
     if (!stage || !panel || !video) return undefined;
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const smallScreen = window.matchMedia("(max-width: 640px)").matches;
+    if (reduceMotion || smallScreen || navigator.connection?.saveData) {
+      video.preload = "none";
+      return undefined;
+    }
     let frame = 0;
     let targetProgress = 0;
     let displayedProgress = 0;
@@ -174,7 +179,7 @@ function CampusVideoHero({ communityHref }) {
   return <section ref={stageRef} className="relative h-[500svh] bg-[#221810]" aria-label="CampusConnect at Bennett University">
     <div className="sticky top-0 h-[100svh] overflow-hidden">
       <div ref={panelRef} className="absolute inset-0 overflow-hidden will-change-transform [backface-visibility:hidden]">
-        <video ref={videoRef} muted playsInline preload="metadata" poster="/Bennett_2.webp" aria-label="Campus video scrubbed as you scroll" className="absolute inset-0 size-full object-cover"><source src="/BU_Scroll.mp4" type="video/mp4" /></video>
+        <video ref={videoRef} muted playsInline preload="none" poster="/Bennett_2.webp" aria-label="Campus video scrubbed as you scroll" className="absolute inset-0 size-full object-cover"><source src="/BU_Scroll.mp4" type="video/mp4" /></video>
         <div className="absolute inset-0 bg-gradient-to-r from-black/65 via-black/30 to-black/15" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/25" />
         <div className="absolute inset-x-0 bottom-0 z-10 h-1 bg-white/20"><div ref={progressRef} className="h-full origin-left scale-x-0 bg-white/90" /></div>

@@ -1,50 +1,52 @@
+import { lazy, Suspense } from "react";
 import { Routes, Route } from "react-router-dom";
 
 import { ThemeProvider } from "./context/ThemeContext";
 import { ToastProvider } from "./context/ToastContext";
 import { AuthProvider } from "./context/AuthContext";
 
-import HomePage from "./pages/public/homepage/Homepage";
-import EventsPage from "./pages/public/eventspage/Eventspage";
-import EventDetailsPage from "./pages/public/eventspage/EventPage";
-import NotFoundPage from "./pages/public/NotFoundPage";
-import ClubsPage from "./pages/public/ClubsPage";
-import BlogsPage from "./pages/public/BlogsPage";
-import BlogDetailPage from "./pages/public/BlogDetailPage";
-import AboutUsPage from "./pages/public/AboutUsPage";
-import ContactUsPage from "./pages/public/ContactUsPage";
-import FaqPage from "./pages/public/FaqPage";
+const HomePage = lazy(() => import("./pages/public/homepage/Homepage"));
+const EventsPage = lazy(() => import("./pages/public/eventspage/Eventspage"));
+const EventDetailsPage = lazy(() => import("./pages/public/eventspage/EventPage"));
+const NotFoundPage = lazy(() => import("./pages/public/NotFoundPage"));
+const ClubsPage = lazy(() => import("./pages/public/ClubsPage"));
+const BlogsPage = lazy(() => import("./pages/public/BlogsPage"));
+const BlogDetailPage = lazy(() => import("./pages/public/BlogDetailPage"));
+const AboutUsPage = lazy(() => import("./pages/public/AboutUsPage"));
+const ContactUsPage = lazy(() => import("./pages/public/ContactUsPage"));
+const FaqPage = lazy(() => import("./pages/public/FaqPage"));
 
-import LoginPage from "./pages/auth/LoginPage";
-import RegisterPage from "./pages/auth/RegisterPage";
+const LoginPage = lazy(() => import("./pages/auth/LoginPage"));
+const RegisterPage = lazy(() => import("./pages/auth/RegisterPage"));
 
-import DashboardLayout from "./components/layout/DashboardLayout";
-import DashboardPage from "./pages/dashboard/DashboardPage";
-import DashboardEventsPage from "./pages/dashboard/DashboardEventsPage";
-import ProfilePage from "./pages/dashboard/ProfilePage";
+const DashboardLayout = lazy(() => import("./components/layout/DashboardLayout"));
+const DashboardPage = lazy(() => import("./pages/dashboard/DashboardPage"));
+const DashboardEventsPage = lazy(() => import("./pages/dashboard/DashboardEventsPage"));
+const ProfilePage = lazy(() => import("./pages/dashboard/ProfilePage"));
 
 import ProtectedRoute from "./routes/ProtectedRoute";
 
-import DashboardRegistrationsPage from "./pages/dashboard/DashboardRegistrationsPage";
-import DashboardSettingsPage from "./pages/dashboard/DashboardSettingsPage";
+const DashboardRegistrationsPage = lazy(() => import("./pages/dashboard/DashboardRegistrationsPage"));
+const DashboardSettingsPage = lazy(() => import("./pages/dashboard/DashboardSettingsPage"));
 
-import UsersPage from "./pages/dashboard/admin/UsersPage";
-import RolePermissionsPage from "./pages/dashboard/admin/RolePermissionsPage";
-import ManageEventsPage from "./pages/dashboard/admin/ManageEventsPage";
-import BlogManagementPage from "./pages/dashboard/admin/BlogManagementPage";
-import WebsiteSettingsPage from "./pages/dashboard/admin/WebsiteSettingsPage";
-import FeedPage from "./pages/dashboard/FeedPage";
-import FeedReportsPage from "./pages/dashboard/admin/FeedReportsPage";
-import FeedUserProfilePage from "./pages/dashboard/admin/FeedUserProfilePage";
+const UsersPage = lazy(() => import("./pages/dashboard/admin/UsersPage"));
+const RolePermissionsPage = lazy(() => import("./pages/dashboard/admin/RolePermissionsPage"));
+const ManageEventsPage = lazy(() => import("./pages/dashboard/admin/ManageEventsPage"));
+const BlogManagementPage = lazy(() => import("./pages/dashboard/admin/BlogManagementPage"));
+const WebsiteSettingsPage = lazy(() => import("./pages/dashboard/admin/WebsiteSettingsPage"));
+const FeedPage = lazy(() => import("./pages/dashboard/FeedPage"));
+const FeedReportsPage = lazy(() => import("./pages/dashboard/admin/FeedReportsPage"));
+const FeedUserProfilePage = lazy(() => import("./pages/dashboard/admin/FeedUserProfilePage"));
 import AdminRoute from "./routes/AdminRoute";
-import ClubsManagementPage from "./pages/dashboard/admin/ClubsManagementPage";
-import CommunityProfilePage from "./pages/dashboard/CommunityProfilePage";
+const ClubsManagementPage = lazy(() => import("./pages/dashboard/admin/ClubsManagementPage"));
+const CommunityProfilePage = lazy(() => import("./pages/dashboard/CommunityProfilePage"));
 
 export default function App() {
   return (
     <ThemeProvider>
       <ToastProvider>
         <AuthProvider>
+          <Suspense fallback={<div className="grid min-h-[50vh] place-items-center text-sm text-[var(--cc-text-muted)]">Loading CampusConnect…</div>}>
           <Routes>
 
             {/* Public pages */}
@@ -206,6 +208,7 @@ export default function App() {
             />
 
           </Routes>
+          </Suspense>
         </AuthProvider>
       </ToastProvider>
     </ThemeProvider>
